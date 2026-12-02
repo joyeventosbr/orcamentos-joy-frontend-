@@ -1,5 +1,5 @@
 import { recalculateBudgetItemTotal } from "@/src/lib/budgetFactory";
-import { Budget, BudgetItem, HONORARIUM_PERCENTAGE_OPTIONS, HonorariumPercentage, HonorariumRate } from "@/src/types";
+import { Budget, BudgetItem, HONORARIUM_PERCENTAGE_OPTIONS, HonorariumPercentage, HonorariumRate, isInternalServiceCategory } from "@/src/types";
 import {
   BillingType,
   BudgetDetail,
@@ -83,7 +83,7 @@ export function mapDetailToBudget(detail: BudgetDetail): Budget {
 }
 
 export function mapLineToItem(line: BudgetLine): BudgetItem {
-  const billingType = (line.billingType ?? "") as BudgetItem["billingType"];
+  const billingType = line.billingType || (isInternalServiceCategory(line.categoryCode) ? "VIA NF" : "");
 
   return recalculateBudgetItemTotal({
     id: line.id,
