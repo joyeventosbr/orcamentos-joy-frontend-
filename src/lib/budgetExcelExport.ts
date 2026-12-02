@@ -1,12 +1,9 @@
 import type { Worksheet } from "exceljs";
 
-import {
-  PAYMENT_SCHEDULE_COLUMNS,
-  PaymentScheduleField,
-} from "@/src/hooks/usePaymentScheduleSummary";
-import { Budget, BudgetItem } from "@/src/types";
-import { resolvePercentNfBV, resolveTaxNfFactor } from "@/src/lib/profitability";
+import { PAYMENT_SCHEDULE_COLUMNS, PaymentScheduleField } from "@/src/hooks/usePaymentScheduleSummary";
 import { shouldShowBudgetVersion } from "@/src/lib/budgetStatus";
+import { resolvePercentNfBV, resolveTaxNfFactor } from "@/src/lib/profitability";
+import { Budget, BudgetItem } from "@/src/types";
 
 /**
  * Exporta um orçamento para um arquivo .xlsx idêntico à planilha BASE da Joy.
@@ -46,20 +43,7 @@ const CATEGORY_LAYOUT: Record<string, CategoryLayout> = {
   "2.1": { first: 215, slots: 30 },
 };
 
-const SECTION1_CATEGORIES = [
-  "1.1",
-  "1.2",
-  "1.3",
-  "1.4",
-  "1.5",
-  "1.6",
-  "1.7",
-  "1.8",
-  "1.9",
-  "1.10",
-  "1.11",
-  "1.12",
-];
+const SECTION1_CATEGORIES = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "1.12"];
 
 // Colunas (1-based) na planilha.
 const COL = {
@@ -318,10 +302,7 @@ export async function exportBudgetToExcel(budget: Budget, variant: ExcelExportVa
   const variantName = variant === "internal" ? "Interna" : "Comercial";
   const version = shouldShowBudgetVersion(budget) ? ` V${budget.version}` : "";
   const fileName = `${sanitize(budget.client) || "sem-cliente"} - ${sanitize(budget.name) || "orcamento"} - ${variantName}${version}.xlsx`;
-  saveAs(
-    new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),
-    fileName,
-  );
+  saveAs(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), fileName);
 }
 
 /**

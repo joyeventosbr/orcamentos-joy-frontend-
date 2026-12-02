@@ -47,8 +47,8 @@ export function canDuplicateBudget(status: BudgetStatus): boolean {
   return status !== BudgetStatus.AprovadoConcorrencia && status !== BudgetStatus.AprovadoProducao;
 }
 
-export function canDeleteBudget(budget: Pick<ApiBudget, "version" | "parentId" | "isDeletable">): boolean {
-  return budget.version === 0 && budget.parentId === null && budget.isDeletable;
+export function canDeleteBudget(budget: Pick<ApiBudget, "parentId" | "isDeletable">): boolean {
+  return budget.parentId === null && budget.isDeletable;
 }
 
 /** Badge oculto só em orçamentos raiz (version 0); v1+ exibe o número da versão. */
