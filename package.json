@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "push:both": "bash ./scripts/push-both.sh",
+    "pull:both": "bash ./scripts/pull-both.sh"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
@@ -35,7 +37,6 @@
     "react-resizable-panels": "^4.10.0",
     "react-router-dom": "^7.14.0",
     "tailwind-merge": "^3.5.0",
-    "vite": "^6.2.0",
     "zod": "^4.4.3",
     "zustand": "^5.0.13"
   },
@@ -49,6 +50,6 @@
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "vite": "^6.4.6"
   }
 }
